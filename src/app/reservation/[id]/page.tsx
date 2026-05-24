@@ -11,7 +11,6 @@ export default function ReservationPage() {
   const [message, setMessage] = useState('')
   const [timeLeft, setTimeLeft] = useState(0)
 
-  // 🔥 Fetch reservation details (SAFE JSON)
   useEffect(() => {
     const fetchReservation = async () => {
       const res = await fetch(`/api/reservations/${id}`)
@@ -35,7 +34,6 @@ export default function ReservationPage() {
     fetchReservation()
   }, [id])
 
-  // ⏳ Countdown timer
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft(prev => prev - 1000)
@@ -44,7 +42,6 @@ export default function ReservationPage() {
     return () => clearInterval(timer)
   }, [])
 
-  // ✅ Confirm API call (UPDATED)
   const handleConfirm = async () => {
     const res = await fetch(`/api/reservations/${id}/confirm`, {
       method: 'POST',
@@ -58,13 +55,11 @@ export default function ReservationPage() {
       setMessage(`✅ ${data.message}`)
     }
 
-    // 🔥 update UI without reload
     const updated = await fetch(`/api/reservations/${id}`)
     const newData = await updated.json()
     setReservation(newData)
   }
 
-  // ❌ Cancel / Release API call (UPDATED)
   const handleCancel = async () => {
     const res = await fetch(`/api/reservations/${id}/release`, {
       method: 'POST',
@@ -78,7 +73,6 @@ export default function ReservationPage() {
       setMessage(`✅ ${data.message}`)
     }
 
-    // 🔥 update UI without reload
     const updated = await fetch(`/api/reservations/${id}`)
     const newData = await updated.json()
     setReservation(newData)

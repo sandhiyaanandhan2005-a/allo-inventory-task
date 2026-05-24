@@ -2,7 +2,6 @@ import supabase from '@/lib/supabase'
 import { NextResponse } from 'next/server'
 
 export async function POST(req) {
-  // 🔥 Extract ID manually from URL
   const url = req.url
   const parts = url.split('/')
   const id = parts[parts.length - 2]  // gets {id}

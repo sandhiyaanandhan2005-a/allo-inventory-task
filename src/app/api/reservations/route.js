@@ -9,7 +9,6 @@ export async function POST(req) {
       return NextResponse.json({ error: 'Missing fields' }, { status: 400 })
     }
 
-    // 1. Get inventory
     const { data: inventory, error: invError } = await supabase
       .from('inventory')
       .select('*')
@@ -27,7 +26,6 @@ export async function POST(req) {
       return NextResponse.json({ error: 'Not enough stock' }, { status: 409 })
     }
 
-    // 2. Update reserved stock
     const { error: updateError } = await supabase
       .from('inventory')
       .update({
@@ -39,7 +37,6 @@ export async function POST(req) {
       return NextResponse.json({ error: updateError.message }, { status: 500 })
     }
 
-    // 3. Create reservation
     const expires_at = new Date(Date.now() + 10 * 60 * 1000)
 
     const { data: reservation, error: resError } = await supabase
